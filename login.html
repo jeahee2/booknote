@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNote - 로그인/회원가입</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="logo">📚</div>
+        <div class="logo-text">BookNote</div>
+        <div class="subtitle">나만의 특별한 독서록을 시작하세요</div>
+        
+        <div class="auth-tabs">
+            <button class="tab-button active" onclick="switchTab('login')">로그인</button>
+            <button class="tab-button" onclick="switchTab('signup')">회원가입</button>
+        </div>
+
+        <div class="form-container">
+            <form class="login-form active" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">이메일</label> 
+                    <input type="email" id="loginEmail" placeholder="이메일을 입력하세요" required>
+                    <div class="error-message" id="loginEmailError"></div> 
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">비밀번호</label>
+                    <input type="password" id="loginPassword" placeholder="비밀번호를 입력하세요" required>
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+                <button type="submit" class="btn">로그인</button>
+            </form>
+
+            <form class="signup-form" id="signupForm">
+                <div class="form-group">
+                    <label for="signupEmail">이메일</label>
+                    <input type="email" id="signupEmail" placeholder="이메일을 입력하세요" required>
+                    <div class="error-message" id="signupEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">비밀번호</label>
+                    <input type="password" id="signupPassword" placeholder="비밀번호를 입력하세요" required>
+                    <div class="error-message" id="signupPasswordError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">비밀번호 확인</label>
+                    <input type="password" id="confirmPassword" placeholder="비밀번호를 다시 입력하세요" required>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+                <button type="submit" class="btn">회원가입</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="firebase.js"></script>
+</body>
+</html>

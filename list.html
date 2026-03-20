@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 독서록 - BookNote</title>
+    <link rel="stylesheet" href="list-style.css">
+    <script src="list-script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header>
+            <div class="header-content">
+                <div class="logo">📚 BookNote</div>
+                <button class="back-btn" onclick="goBack()">
+                    ← 메인으로 돌아가기
+                </button>
+            </div>
+
+               <script>
+                function goBack() {
+
+        window.location.href = 'booknote.html';
+    
+}
+            </script>
+        </header>
+
+        <!-- 메인 콘텐츠 -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">📋 내 독서록</h1>
+                <p class="page-subtitle">지금까지 읽은 책들의 소중한 기록들이에요!</p>
+            </div>
+
+            <!-- 통계 섹션 -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalBooks">0</div>
+                    <div class="stat-label">총 읽은 책</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="thisMonthBooks">0</div>
+                    <div class="stat-label">이번 달 독서</div>
+                </div>
+            </div>
+
+            <!-- 검색 및 필터 -->
+            <div class="search-filter-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="책 제목이나 저자로 검색..." onkeyup="searchBooks()">
+                    <button class="search-btn" onclick="searchBooks()">🔍</button>
+                </div>
+                
+                <div class="filter-options">
+                    <select id="genreFilter" onchange="filterBooks()">
+                        <option value="">모든 장르</option>
+                        <option value="소설">소설</option>
+                        <option value="시/에세이">시/에세이</option>
+                        <option value="자기계발">자기계발</option>
+                        <option value="과학">과학</option>
+                        <option value="역사">역사</option>
+                        <option value="철학">철학</option>
+                        <option value="판타지">판타지</option>
+                        <option value="추리/미스터리">추리/미스터리</option>
+                        <option value="로맨스">로맨스</option>
+                        <option value="기타">기타</option>
+                    </select>
+                    
+                    <select id="sortOrder" onchange="sortBooks()">
+                        <option value="newest">최신순</option>
+                        <option value="oldest">오래된순</option>
+                        <option value="title">제목순</option>
+                        <option value="rating">별점순</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 독서록 목록 -->
+            <div class="books-container">
+                <div id="booksList" class="books-grid">
+                    <!-- 독서록 카드들이 여기에 동적으로 추가됩니다 -->
+                </div>
+                
+                <!-- 빈 상태 메시지 -->
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-icon">📚</div>
+                    <h3>아직 작성된 독서록이 없어요!</h3>
+                    <p>첫 번째 독서록을 작성해보시는 건 어떨까요?</p>
+                    <button class="btn btn-primary" onclick="goToWritePage()">
+                        ✏️ 새 독서록 작성하기
+                    </button>
+                </div>
+                
+                <!-- 검색 결과 없음 -->
+                <div id="noSearchResults" class="empty-state" style="display: none;">
+                    <div class="empty-icon">🔍</div>
+                    <h3>검색 결과가 없어요!</h3>
+                    <p>다른 키워드로 검색해보시거나 필터를 변경해보세요.</p>
+                    <button class="btn" onclick="clearSearch()">
+                        🔄 검색 초기화
+                    </button>
+                </div>
+            </div>
+
+            <!-- 플로팅 버튼 -->
+            <button class="floating-btn" onclick="goToWritePage()" title="새 독서록 작성">
+                ✏️
+            </button>
+        </main>
+    </div>
+
+    <!-- 독서록 상세보기 모달 -->
+    <div id="bookModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">독서록 상세보기</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 상세 내용이 여기에 표시됩니다 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal()">닫기</button>
+                <button class="btn btn-primary" onclick="editBook()">수정하기</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>독서록 작성하기 - BookNote</title>
+    <link rel="stylesheet" href="write-style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header>
+            <div class="header-content">
+                <div class="logo">📚 BookNote</div>
+                <button class="back-btn" onclick="goBack()">
+                    ← 메인으로 돌아가기
+                </button>
+            </div>
+
+     <script>
+                function goBack() {
+
+        window.location.href = 'booknote.html';
+    
+}
+            </script>
+        </header>
+
+        <!-- 메인 콘텐츠 -->
+        <main class="main-content">
+            <div class="form-container">
+                <h1 class="page-title">✏️ 새 독서록 작성하기</h1>
+                <p class="page-subtitle">읽은 책에 대한 소중한 기록을 남겨보세요!</p>
+
+                <form id="bookForm" class="book-form" onsubmit="submitForm(); return false;">
+
+                    <!-- 책 정보 섹션 -->
+                    <div class="form-section">
+                        <h2 class="section-title">📖 책 정보</h2>
+                        
+                        <div class="form-group">
+                            <label for="bookTitle">책 제목 *</label>
+                            <input type="text" id="bookTitle" name="bookTitle" required 
+                                   placeholder="예: 해리포터와 마법사의 돌">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="author">저자 *</label>
+                                <input type="text" id="author" name="author" required 
+                                       placeholder="예: J.K. 롤링">
+                            </div>
+                            <div class="form-group">
+                                <label for="publisher">출판사</label>
+                                <input type="text" id="publisher" name="publisher" 
+                                       placeholder="예: 문학수첩">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pages">총 페이지 수</label>
+                                <input type="number" id="pages" name="pages" min="1" 
+                                       placeholder="예: 320">
+                            </div>
+                            <div class="form-group">
+                                <label for="readDate">읽은 날짜</label>
+                                <input type="date" id="readDate" name="readDate">
+                            </div>
+                        </div>
+
+                        <!-- <div class="form-group">
+                            <label for="genre">장르</label>
+                            <select id="genre" name="genre">
+                                <option value="">장르를 선택하세요</option>
+                                <option value="소설">소설</option>
+                                <option value="시/에세이">시/에세이</option>
+                                <option value="자기계발">자기계발</option>
+                                <option value="과학">과학</option>
+                                <option value="역사">역사</option>
+                                <option value="철학">철학</option>
+                                <option value="판타지">판타지</option>
+                                <option value="추리/미스터리">추리/미스터리</option>
+                                <option value="로맨스">로맨스</option>
+                                <option value="기타">기타</option>
+                            </select>
+                        </div> -->
+                    </div>
+
+                    <!-- 독서 기록 섹션 -->
+                    <div class="form-section">
+                        <h2 class="section-title">📝 독서 기록</h2>
+                        
+                        <div class="form-group">
+                            <label for="summary">줄거리 요약</label>
+                            <textarea id="summary" name="summary" rows="4" 
+                                      placeholder="이 책의 주요 내용이나 줄거리를 간단히 정리해보세요..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="impression">감상평 *</label>
+                            <textarea id="impression" name="impression" rows="6" required
+                                      placeholder="이 책을 읽고 느낀 점, 인상 깊었던 부분, 배운 점 등을 자유롭게 써보세요..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quote">인상 깊은 구절</label>
+                            <textarea id="quote" name="quote" rows="3" 
+                                      placeholder="책에서 기억에 남는 구절이나 문장을 적어보세요..."></textarea>
+                        </div>
+
+                        <!-- <div class="form-group">
+                            <label for="rating">별점 평가</label>
+                            <div class="rating-container">
+                                <div class="star-rating">
+                                    <span class="star" data-rating="1">★</span>
+                                    <span class="star" data-rating="2">★</span>
+                                    <span class="star" data-rating="3">★</span>
+                                    <span class="star" data-rating="4">★</span>
+                                    <span class="star" data-rating="5">★</span>
+                                </div>
+                                <span class="rating-text">별점을 선택해주세요</span>
+                            </div>
+                            <input type="hidden" id="rating" name="rating" value="0">
+                        </div> -->
+                    </div>
+
+                    <!-- 추가 정보 섹션 -->
+                    <div class="form-section">
+                        <h2 class="section-title">💭 추가 정보</h2>
+                        
+                        <div class="form-group">
+                            <label for="recommendation">추천 여부</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="recommendation" value="적극추천">
+                                    <span class="radio-custom"></span>
+                                    😍 적극 추천해요!
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="recommendation" value="추천">
+                                    <span class="radio-custom"></span>
+                                    👍 추천해요
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="recommendation" value="보통">
+                                    <span class="radio-custom"></span>
+                                    😐 그냥 그래요
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="recommendation" value="비추천">
+                                    <span class="radio-custom"></span>
+                                    👎 별로예요
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tags">태그</label>
+                            <input type="text" id="tags" name="tags" 
+                                   placeholder="예: 감동, 성장, 우정 (쉼표로 구분)">
+                            <small class="form-help">나중에 검색하기 쉽도록 태그를 추가해보세요</small>
+                        </div>
+                    </div>
+
+                    <!-- 버튼 영역 -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                            🔄 초기화
+                        </button>
+                        <button type="button" class="btn btn-draft" onclick="saveDraft()">
+                            💾 임시저장
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            ✅ 독서록 저장하기
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="write-script.js"></script>
+</body>
+</html>

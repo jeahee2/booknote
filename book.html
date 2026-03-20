@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>책 검색</title>
+    <link rel="stylesheet" href="book.css">
+    <script src="https://code.jquery.com/jquery-3.6.1.js"
+        integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
+        crossorigin="anonymous"></script>
+    <script>
+        $(document).ready(function(){
+            // 로고 클릭 시 홈으로 이동
+            $(".logo").click(function(){
+                window.location.href = "booknote.html";
+            });
+
+            $("#search").click(function(){
+                const query = $("#bookname").val().trim();
+                if (!query) return alert("책 제목을 입력해주세요!");
+
+                $.ajax({
+                    method: "GET",  //데이터
+                    url: "https://dapi.kakao.com/v3/search/book?target=title",
+                    data: {
+                        query: query,
+                        size: 100
+                    },
+                    headers: {
+                        Authorization: "KakaoAK aaaba697d91276fead6ee156dfd5188a"
+                    }
+                })
+                .done(function (msg) {
+                    $(".results").empty();
+                    if (msg.documents.length > 0) {
+                        msg.documents.forEach(function(book) {
+                            const title = book.title;
+                            const authors = book.authors.join(", ");
+                            const thumbnail = book.thumbnail ? //삼항연산자
+                                `<img src="${book.thumbnail}" alt="썸네일" class="book-image" data-title="${title}">` 
+                                : `<em>썸네일 없음</em>`;  //강조
+
+                            const html = `<div class="book-card">
+                                        <div class="book-header">
+                                        <div class="book-title clickable" data-title="${title}">${title}</div>
+                                        <div class="book-author">${authors}</div>
+                                        </div>
+                                        <div class="book-thumbnail">
+                                            ${thumbnail}
+                                        </div>
+                                        </div>`;
+                            $(".results").append(html);
+                        });
+
+                        // 클릭 이벤트 설정
+                        $(document).on("click", ".clickable, .book-image", function () {
+                            const title = $(this).data("title");
+                            const confirmReview = confirm(`"${title}"에 대한 독후감을 작성하시겠습니까?`);
+                            if (confirmReview) {
+                                window.location.href = `write.html?title=${encodeURIComponent(title)}`;  //특수문자 등을 URL에 쓸 수 있는 문자로 변환
+                            }
+                        });
+                    } else {
+                        $(".results").append("<strong>검색 결과가 없습니다.</strong>");
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">📚 책 검색기</div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="search-filter-section">
+            <div class="search-box">
+                <input id="bookname" type="text" placeholder="책 제목 입력">
+                <button id="search" class="search-btn">검색</button>
+            </div>
+        </div>
+
+        <div class="books-container">
+            <div class="results books-grid"></div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNote - 나만의 독서록</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="container">
+        <div class="logout-section">
+            <button class="logout-btn" onclick="location.href='login.html'">
+                🚪 로그아웃
+            </button>
+        </div>
+
+        <header>
+            <div class="logo">📚 BookNote</div>
+            <div class="subtitle">나만의 특별한 독서록을 만들어보세요</div>
+        </header>
+
+            <div class="quick-actions">
+                <h2>⚡ 빠른 시작</h2>
+                <div class="action-buttons">
+                    <button class="btn" onclick="goToWritePage()">
+                        ✏️ 새 독서록 작성하기
+                    </button>
+                    <button class="btn secondary" onclick="goToListPage()">
+                        📋 내 독서록 보기
+                    </button>
+                    <button class="btn" onclick="location.href='book.html'">
+                        🔍 책 검색하기
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2>✨ BookNote의 특별한 기능들</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>쉬운 독서록 작성</h3>
+                    <p>책 제목, 저자, 줄거리, 감상평을 간단하게 작성할 수 있어요</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>안전한 저장</h3>
+                    <p>작성한 독서록은 안전하게 저장되어 언제든지 다시 볼 수 있어요</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>검색 기능</h3>
+                    <p>책 제목이나 저자로 쉽게 검색해서 원하는 독서록을 찾을 수 있어요</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>독서 통계</h3>
+                    <p>읽은 책의 수와 독서 패턴을 한눈에 볼 수 있어요</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
